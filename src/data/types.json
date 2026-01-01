@@ -1,0 +1,79 @@
+{
+    "The Strategist": {
+        "profile": {
+            "control_vs_freedom": 1,
+            "structure_vs_chaos": 2,
+            "people_vs_systems": -2,
+            "risk_vs_safety": -1,
+            "emotional_vs_rational": -2,
+            "fast_vs_deliberate": -2
+        },
+        "description": "You play the long game. While others react, you plan."
+    },
+    "The Social Spark": {
+        "profile": {
+            "control_vs_freedom": -1,
+            "structure_vs_chaos": -1,
+            "people_vs_systems": 2,
+            "risk_vs_safety": 1,
+            "emotional_vs_rational": 1,
+            "fast_vs_deliberate": 1
+        },
+        "description": "Energy is your currency. You spend it on people."
+    },
+    "The Calm Operator": {
+        "profile": {
+            "control_vs_freedom": 1,
+            "structure_vs_chaos": 1,
+            "people_vs_systems": -1,
+            "risk_vs_safety": -2,
+            "emotional_vs_rational": -2,
+            "fast_vs_deliberate": -1
+        },
+        "description": "Chaos is allergic to you. You bring order to entropy."
+    },
+    "The Overthinker": {
+        "profile": {
+            "control_vs_freedom": 0,
+            "structure_vs_chaos": 1,
+            "people_vs_systems": 0,
+            "risk_vs_safety": -2,
+            "emotional_vs_rational": 2,
+            "fast_vs_deliberate": -2
+        },
+        "description": "Your brain has too many tabs open. But you see what others miss."
+    },
+    "The Creative Rebel": {
+        "profile": {
+            "control_vs_freedom": -2,
+            "structure_vs_chaos": -2,
+            "people_vs_systems": 0,
+            "risk_vs_safety": 2,
+            "emotional_vs_rational": 1,
+            "fast_vs_deliberate": 2
+        },
+        "description": "Rules are merely suggestions. You prefer the blank canvas."
+    },
+    "The Grounded Realist": {
+        "profile": {
+            "control_vs_freedom": 0,
+            "structure_vs_chaos": 1,
+            "people_vs_systems": 0,
+            "risk_vs_safety": -1,
+            "emotional_vs_rational": -1,
+            "fast_vs_deliberate": -1
+        },
+        "description": "Gravity is your friend. You keep the rest of us from floating away."
+    },
+    "The Emotional Radar": {
+        "profile": {
+            "control_vs_freedom": -1,
+            "structure_vs_chaos": -1,
+            "people_vs_systems": 2,
+            "risk_vs_safety": 0,
+            "emotional_vs_rational": 2,
+            "fast_vs_deliberate": 1
+        },
+        "description": "You feel the shifts in the room before they happen."
+    }
+}
