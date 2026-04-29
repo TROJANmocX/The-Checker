@@ -1,18 +1,18 @@
 import { useState, useEffect } from 'react';
+import Login from './components/Login';
 import Landing from './components/Landing';
 import Intake from './components/Intake';
 import Quiz from './components/Quiz';
 import Analyzing from './components/Analyzing';
 import Result from './components/Result';
 import questions from './data/questions.json';
-import {
-  determineCoreType
-} from './utils/engine';
-import { calculateLifePath, NUMEROLOGY_MEANINGS } from './utils/numerology';
 
 function App() {
-  // Views: 'landing' | 'intake' | 'quiz' | 'analyzing' | 'result'
+  // Views: 'login' | 'landing' | 'intake' | 'quiz' | 'analyzing' | 'result'
   const [view, setView] = useState(() => {
+    const token = localStorage.getItem('checker_token');
+    if (!token) return 'login';
+    
     const saved = localStorage.getItem('checker_result');
     return saved ? 'result' : 'landing';
   });
@@ -32,13 +32,16 @@ function App() {
     return saved ? JSON.parse(saved) : null;
   });
 
-
   // Save result when it changes
   useEffect(() => {
     if (finalResult) {
       localStorage.setItem('checker_result', JSON.stringify(finalResult));
     }
   }, [finalResult]);
+
+  const handleLogin = () => {
+    setView('landing');
+  };
 
   const handleStart = () => {
     setView('intake');
@@ -76,30 +79,36 @@ function App() {
 
   useEffect(() => {
     if (view === 'analyzing') {
-      // Simulate calculation time for dopamine
-      const timer = setTimeout(() => {
-        // Calculate results using the new engine
-        const analysis = determineCoreType(answers);
-        const lifePath = calculateLifePath(dob);
+      const fetchResult = async () => {
+        try {
+          const response = await fetch('/api/calculate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, dob, answers }),
+          });
 
-        setFinalResult({
-          name,
-          ...analysis, // Spreads core, secondary, shadow, description, etc.
-          lifePath: {
-            number: lifePath,
-            meaning: NUMEROLOGY_MEANINGS[lifePath] || "Unknown Path"
-          },
-          id: Date.now().toString().slice(-6)
-        });
-        setView('result');
-      }, 3000);
+          if (!response.ok) {
+            throw new Error('Failed to calculate result');
+          }
 
-      return () => clearTimeout(timer);
+          const result = await response.json();
+          setFinalResult(result);
+          setView('result');
+        } catch (error) {
+          console.error("Error calculating result:", error);
+          // In a real app, handle error state
+          setView('landing'); // Fallback on error
+        }
+      };
+
+      fetchResult();
     }
   }, [view, answers, dob, name]);
 
   return (
     <div className="min-h-screen bg-bg-primary text-text-primary flex flex-col items-center justify-center p-4">
+
+      {view === 'login' && <Login onLogin={handleLogin} />}
 
       {view === 'landing' && <Landing onStart={handleStart} />}
 
